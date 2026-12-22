@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/training/cardiac-anatomy",
+      "destination": "/cardiac/heart.html"
+    },
+    {
       "source": "/training",
       "destination": "/index.html"
     },
