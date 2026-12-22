@@ -16,7 +16,8 @@
     // Simplified dynamic mean dipole, not a measured vectorcardiogram.
     return [
        .19 * p - .12 * q + .61 * r - .22 * s + .20 * tw,
-       .18 * p - .08 * q + .80 * r - .30 * s + .20 * tw,
+       // Electrode coordinates use positive Y toward the head.
+       -(.18 * p - .08 * q + .80 * r - .30 * s + .20 * tw),
        .06 * p - .09 * q + .16 * r + .29 * s + .12 * tw
     ];
   }
@@ -51,3 +52,4 @@
   }
   root.MedicECG={sample,labels,checkIdentities,model:"illustrative-dipole-v1"};
 })(window);
+

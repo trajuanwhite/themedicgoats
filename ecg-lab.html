@@ -91,22 +91,29 @@
  .heart-mode-control .conduction-speed-control{grid-column:1/-1;grid-row:2}
  .heart-mode-control #play-btn{margin-top:21px}
 }
-</style></head><body>
+</style><link rel="stylesheet" href="/cardiac/conduction.css?v=1"></head><body>
 <header class="site-header"><a class="brand" href="/">THE MEDIC GOATS</a><nav><a class="navlink" href="/training">Training</a><a class="navlink" href="/games">Games</a><a class="navlink" href="/">Home</a></nav></header>
 <main class="lab">
-<div class="top"><div><div class="kicker">TRAINING / CARDIAC LAB</div><h1>ECG Lab</h1><p class="lab-sub">Explore electrical activation, ECG timing, and relationships between the 12 standard leads.</p></div><span class="pill">FOUNDATION • V0.6</span></div>
+<div class="top"><div><div class="kicker">TRAINING / CARDIAC LAB</div><h1>ECG Lab</h1><p class="lab-sub">Explore electrical activation, ECG timing, and relationships between the 12 standard leads.</p></div><span class="pill">INTERACTIVE • ECG</span></div>
 <div class="lab-grid">
-<section class="lab-panel conduction-panel"><div class="conduction-header"><h2>Cardiac conduction</h2><div class="rhythm-picker"><label for="rhythm-mode">Electrical rhythm</label><select id="rhythm-mode"><optgroup label="Sinus and atrial rhythms"><option value="sinus">Sinus rhythm</option><option value="afib">Atrial fibrillation (AFib)</option><option value="flutter">Atrial flutter (2:1)</option></optgroup><optgroup label="Atrioventricular blocks"><option value="av1">First-degree AV block</option><option value="mobitz1">Second-degree AV block — Mobitz I</option><option value="mobitz2">Second-degree AV block — Mobitz II</option><option value="av3">Third-degree AV block (complete)</option></optgroup><optgroup label="Bundle branch blocks"><option value="rbbb">Right bundle branch block (RBBB)</option><option value="lbbb">Left bundle branch block (LBBB)</option></optgroup><optgroup label="Ventricular rhythm and pre-excitation"><option value="vt">Monomorphic ventricular tachycardia</option><option value="pvt">Polymorphic ventricular tachycardia</option><option value="vf">Ventricular fibrillation (VFib)</option><option value="wpw">WPW pre-excitation pattern</option></optgroup></select></div></div><small id="heart-status" hidden></small>
-<div id="heart-view" class="heart-container"><p id="rhythm-explanation" class="heart-rhythm-explanation" aria-live="polite">SA node initiates organized atrial activation, followed by AV delay and His–Purkinje conduction.</p><div id="heart-fallback" class="heart-fallback"><p role="status">Loading the electrical conduction drawing…</p></div></div>
+<section class="lab-panel conduction-panel"><div class="conduction-header"><h2>Cardiac conduction</h2><div class="rhythm-picker"><label for="rhythm-mode">Electrical rhythm</label><select id="rhythm-mode"><optgroup label="Sinus and atrial rhythms"><option value="sinus">Sinus rhythm</option><option value="afib">Atrial fibrillation (AFib)</option><option value="flutter">Atrial flutter (2:1)</option><option value="flutter3">Atrial flutter (3:1)</option><option value="avnrt">AVNRT</option></optgroup><optgroup label="Atrioventricular blocks"><option value="av1">First-degree AV block</option><option value="mobitz1">Second-degree AV block — Mobitz I</option><option value="mobitz2">Second-degree AV block — Mobitz II</option><option value="av3">Third-degree AV block (complete)</option></optgroup><optgroup label="Bundle branch blocks"><option value="rbbb">Right bundle branch block (RBBB)</option><option value="lbbb">Left bundle branch block (LBBB)</option></optgroup><optgroup label="Ventricular rhythm and pre-excitation"><option value="vt">Monomorphic ventricular tachycardia</option><option value="pvt">Polymorphic ventricular tachycardia</option><option value="vf">Ventricular fibrillation (VFib)</option><option value="wpw">WPW pre-excitation pattern</option></optgroup></select></div></div><small id="heart-status" hidden></small>
+<section id="monitor" aria-label="Electrical activity and synchronized ECG">
+<div id="anatomy"><div class="caption">ELECTRICAL ACTIVITY</div><button id="front" type="button">Front view</button>
+<canvas id="organ" aria-label="Heart model with schematic electrical activity"></canvas><canvas id="paths" aria-label="Drag to rotate the heart" tabindex="0"></canvas>
+<div class="legend"><span>Atrial activation</span><span>Ventricular activation</span><span>Recovery</span></div></div>
+<div id="tracebar"><label>Lead <select id="tracelead" aria-label="ECG lead"></select></label><span id="livephase"></span><small id="windowtime"></small></div>
+<div id="strip"><canvas id="wave" aria-label="Simulated ECG strip with synchronized playhead"></canvas></div>
+</section>
+<div id="heart-view" class="heart-container"><p id="rhythm-explanation" class="heart-rhythm-explanation" aria-live="polite">SA node initiates organized atrial activation, followed by AV delay and His–Purkinje conduction.</p><div id="heart-fallback" class="heart-fallback"><p role="status">Loading 3D heart…</p></div></div>
 
 <div class="heart-mode-control" role="group" aria-label="Cardiac conduction playback controls">
   <button id="play-btn" type="button" aria-pressed="true">Pause</button>
   <label class="conduction-speed-control" for="conduction-speed"><span>Conduction speed</span>
     <select id="conduction-speed">
-      <option value="0.04" selected>4%</option>
+      <option value="0.04">4%</option>
       <option value="0.08">8%</option>
       <option value="0.16">16%</option>
-      <option value="1">100% (real time)</option>
+      <option value="0.5">50%</option><option value="1" selected>100% (real time)</option>
     </select>
   </label>
   <label class="conduction-labels-control" for="heart-labels"><span>Heart labels</span>
@@ -115,7 +122,7 @@
 </div>
 
 <div class="conduction-stage" id="conduction-stage"><p class="lab-sub" id="stage-description" aria-live="off">SA node initiates atrial activation.</p></div>
-<div class="stat-row"><button class="stat phase-step" id="phase-step" type="button" aria-label="Advance to next cardiac cycle phase" title="Tap to advance and pause at the next phase"><strong id="phase">P</strong><span>ECG PHASE</span></button><div class="stat"><strong id="bpm-readout">75</strong><span>RHYTHM RATE (BPM)</span></div><div class="stat"><strong>12</strong><span>DISPLAYED LEADS</span></div></div>
+<details class="model-credit"><summary>About this teaching model</summary>Electrical pathways and wave timing are schematic. The trace is simulated. The strip repeats after 36 seconds. Drag or use arrow keys to rotate. <a href="/training/cardiac-anatomy">Anatomy and credits</a> · BodyParts3D / The Database Center for Life Science, Z-Anatomy by Kousaku Okubo and Gauthier Kervyn. Adapted heart and <a href="/cardiac/conduction.js" download>3D viewer</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="/cardiac/three-license.txt">Three.js</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK499936/">AVNRT reference</a></details><div class="stat-row"><button class="stat phase-step" id="phase-step" type="button" aria-label="Advance to next cardiac cycle phase" title="Tap to advance and pause at the next phase"><strong id="phase">P</strong><span>ECG PHASE</span></button><div class="stat"><strong id="bpm-readout">75</strong><span><span id="rate-label">RHYTHM RATE (BPM)</span></span></div><div class="stat"><strong>12</strong><span>AVAILABLE LEADS</span></div></div>
 
 </section>
 <section class="lab-panel challenge-panel" id="lead-challenge"><h2>12-lead ECG quizzes</h2><div class="challenge-quiz-picker"><label for="challenge-quiz"><strong>Choose a quiz</strong></label><select id="challenge-quiz"><option value="territories">Lead territories</option><option value="reciprocal">Reciprocal changes</option><option value="arteries">Associated coronary arteries</option></select></div><p class="lab-sub" id="challenge-intro">Practice identifying anatomical lead groups on the same 3 × 4 layout you use in the field. Select every lead that belongs to the named group.</p><div class="challenge-head"><strong id="challenge-prompt">Select the matching leads</strong><span id="challenge-progress"></span></div><div class="challenge-grid" id="challenge-grid" aria-label="Interactive twelve lead selection grid"></div><p class="challenge-feedback" id="challenge-feedback" role="status" aria-live="polite"></p><div class="challenge-actions"><button id="challenge-check" type="button">Check answer</button><button id="challenge-next" type="button" hidden>Next question</button><button id="challenge-restart" type="button" hidden>Play again</button></div><small id="challenge-caveat">Lead patterns support ECG interpretation but cannot independently establish an infarct location or culprit artery.</small></section>
@@ -207,9 +214,9 @@
 <section class="lab-panel" style="grid-column:1/-1"><h2>What we're building next</h2><div class="roadmap"><article><h3>Validated clinical library</h3><p>Compare simulation output with de-identified, quality-reviewed clinical ECG recordings.</p></article><article><h3>Physiological forward model</h3><p>Replace simple dipole approximations with a validated activation and body-surface potential model.</p></article><article><h3>Higher-fidelity anatomy</h3><p>Use properly sourced anatomical geometry with measured activation timing.</p></article></div></section></div>
 </main><footer><div class="medic-footer-info"><strong>THE MEDIC GOATS</strong><span>Teaching While Learning • Educational practice only</span><span>ECG recordings: <a href="https://physionet.org/content/ptb-xl/1.0.3/">PTB‑XL v1.0.3, Wagner et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></div></footer>
 <script src="/ecg-lab-paper-grid.js?v=1"></script>
-<script src="/ecg-lab-engine.js?v=2"></script>
+<script src="/ecg-lab-engine.js?v=3"></script>
 <script src="/ecg-lab-activation.js?v=5"></script>
-<script src="/ecg-lab-rhythms.js?v=6"></script>
+<script src="/ecg-lab-rhythms.js?v=7"></script>
 <script>
 (function(){
  "use strict";
@@ -246,6 +253,8 @@
  rhythmMode.onchange=()=>{
   time=0;phaseStepAnimation=null;
   bpm=window.MedicRhythm.modes[rhythmMode.value].rate;
+  $("phase-step").disabled=rhythmMode.value!=="sinus";
+  $("rate-label").textContent=["mobitz1","mobitz2"].includes(rhythmMode.value)?"ATRIAL RATE (BPM)":rhythmMode.value==="afib"?"NOMINAL RATE (BPM)":"RHYTHM RATE (BPM)";
   $("bpm-readout").textContent=rhythmMode.value==="vf"?"—":bpm;
   $("rhythm-explanation").textContent=window.MedicRhythm.modes[rhythmMode.value].detail;
   sizeStageDescription();
@@ -254,6 +263,7 @@
  window.MedicLabAPI={seek(phase){time=Math.max(0,Math.min(.999,phase));playing=false;$("play-btn").textContent="Play";$("play-btn").setAttribute("aria-pressed","false");paint()},getBpm(){return bpm},getPhase(){return ((time%1)+1)%1}};
  window.MedicLabState={phase:0};
  function paint(){
+  if(time*60/bpm>=36)time=0;
   const phase=((time%1)+1)%1;
   const rhythm=window.MedicRhythm.state(time*60/bpm,bpm,rhythmMode.value);
   window.MedicLabState.phase=phase;
@@ -264,7 +274,7 @@
   const note=rhythm.blockSite?(stageNotes[rhythm.blockSite]||stageNotes.blocked):selectedMode==="wpw"&&stage==="accessory"?stageNotes.accessory:selectedMode==="vt"?stageNotes.ventricular:"";
   const description=selectedMode==="sinus"?(window.MedicActivation?.at(phase).stage.description||descriptions[0]):window.MedicRhythm.modes[selectedMode].detail+note;
   if(stageDescription.textContent!==description)stageDescription.textContent=description;
-  $("phase").textContent=rhythmMode.value!=="sinus"?(stage==="fibrillation"?"VF":stage==="blocked"?"BLOCK":stage==="accessory"?"DELTA":stage==="ventricular-origin"?"VT":stage==="ventricles"||stage==="bundles"?"QRS":stage==="recovery"?"T":stage==="av"?"AV":rhythm.atrialActive?"P":"—"):(stage==="sa"||stage==="atria"?"P":stage==="ventricles"||stage==="bundles"?"QRS":stage==="recovery"?"T":stage==="plateau"?"ST":"PR");
+  $("phase").textContent=rhythmMode.value!=="sinus"?(stage==="fibrillation"?"VF":stage==="blocked"?"BLOCK":stage==="accessory"?"DELTA":stage==="ventricular-origin"?"VT":stage==="ventricles"||stage==="bundles"?"QRS":stage==="recovery"?"T":stage==="av"?"AV":selectedMode.startsWith("flutter")?"F":rhythm.atrialActive?"P":"—"):(stage==="sa"||stage==="atria"?"P":stage==="ventricles"||stage==="bundles"?"QRS":stage==="recovery"?"T":stage==="plateau"?"ST":"PR");
  }
  function animate(now){
   if(phaseStepAnimation){
@@ -308,5 +318,5 @@
 <script src="/ecg-lab-electrodes.js?v=6"></script>
 <script src="/ecg-lab-axis.js?v=4"></script>
 <script src="/ecg-lab-lead-challenge.js?v=2"></script>
-<script src="/ecg-lab-3d.js?v=38"></script>
+<script type="module" src="/cardiac/conduction.js?v=1"></script>
 </body></html>

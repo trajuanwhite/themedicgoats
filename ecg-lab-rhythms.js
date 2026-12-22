@@ -9,6 +9,8 @@ const base=root.MedicECG;if(!base)return;
 const modes={
  sinus:{label:"Sinus rhythm",rate:75,detail:"SA node → organized atrial depolarization → AV node → His–Purkinje activation."},
  afib:{label:"Atrial fibrillation (AFib)",rate:105,detail:"Disorganized atrial activation without distinct P waves; varying AV-node conduction creates irregularly irregular QRS intervals."},
+ flutter3:{label:"Atrial flutter (3:1)",rate:100,detail:"A right atrial circuit produces 300 flutter waves per minute. Every third impulse conducts to the ventricles in this example."},
+ avnrt:{label:"AVNRT",rate:180,detail:"In typical AV nodal reentry, the impulse travels down the slow pathway and back up the fast pathway. Retrograde P waves can be hidden in a regular narrow QRS."},
  flutter:{label:"Atrial flutter (2:1)",rate:150,detail:"An organized atrial reentry circuit at twice the ventricular rate; every other impulse conducts in this simplified example."},
  av1:{label:"First-degree AV block",rate:70,detail:"Every sinus P wave conducts to the ventricles, but the PR interval is prolonged (illustrated at 280 ms)."},
  mobitz1:{label:"Second-degree AV block — Mobitz I",rate:85,detail:"Progressively longer PR intervals followed by a nonconducted P wave (Wenckebach), then the cycle repeats."},
@@ -61,12 +63,15 @@ function schedule(mode,bpm){
  }else if(mode==="afib"){
   const factor=75/Math.max(45,bpm);let t=-2.4;
   for(let i=0;i<180;i++){t+=afIntervals[i%afIntervals.length]*factor;if(t>52)break;vents.push({t,source:"conducted",wide:false});}
- }else if(mode==="flutter"){
-  const atrialInterval=interval/2;
+ }else if(mode==="avnrt"){
+  for(let i=0;i<170;i++)vents.push({t:(i-3)*interval+.15,source:"reentry"});
+ }else if(mode.startsWith("flutter")){
+  const ratio=mode==="flutter3"?3:2;
+  const atrialInterval=interval/ratio;
   for(let i=0;i<240;i++){
    const t=-2+i*atrialInterval;if(t>52)break;
-   atria.push({t,conducted:i%2===0,pr:.16,index:i});
-   if(i%2===0)vents.push({t:t+.16,source:"conducted",wide:false});
+   atria.push({t,conducted:i%ratio===0,pr:.16,index:i});
+   if(i%ratio===0)vents.push({t:t+.16,source:"conducted",wide:false});
   }
  }
  const result={atria,vents};cache.set(key,result);return result;
@@ -80,6 +85,11 @@ function limb(out){
  return out;
 }
 function sample(seconds,bpm,mode="sinus"){
+ if(mode==="avnrt"){
+  const t=((seconds*bpm/60)%1+1)%1;
+  const out={};for(const l of leads)out[l]=coeff[l].r*(GAUSS(t,.45,.039)-.15*GAUSS(t,.38,.025)-.22*GAUSS(t,.52,.03))+coeff[l].t*GAUSS(t,.84,.09);
+  return limb(out);
+ }
  if(mode==="sinus")return base.sample(seconds*bpm/60).leads;
  const block=branchBlocks[mode];
  if(block){
@@ -123,10 +133,10 @@ function sample(seconds,bpm,mode="sinus"){
   }
  }
  // Atrial flutter has a periodic sawtooth; AFib has multi-frequency f waves.
- if(mode==="afib"||mode==="flutter"){
+ if(mode==="afib"||mode.startsWith("flutter")){
   const f=mode==="afib"
    ? .035*Math.sin(2*Math.PI*6.1*seconds+.4*Math.sin(seconds*7))+.021*Math.sin(2*Math.PI*8.7*seconds+.6*Math.sin(seconds*2.7))
-   : .07*(2*(((seconds*Math.max(180,Math.min(360,bpm*2))/60)%1+1)%1)-1); // periodic stylized flutter wave
+   : .07*(2*(((seconds*Math.max(180,Math.min(360,bpm*(mode==="flutter3"?3:2)))/60)%1+1)%1)-1); // periodic stylized flutter wave
   const amp={I:.55,II:1,aVR:-.65,aVL:-.14,aVF:.9,V1:.9,V2:.7,V3:.55,V4:.38,V5:.32,V6:.3};
   for(const l of leads)out[l]+=f*(amp[l]??.5);
  }
@@ -166,6 +176,11 @@ function state(seconds,bpm,mode="sinus"){
   const a=root.MedicActivation?.at(phase);
   return {mode,phase,stage:a?.stage.id||"sa",progress:a?.progress||0,atrium:"sinus",seconds,atrialActive:["sa","atria"].includes(a?.stage.id)};
  }
+ if(mode==="avnrt"){
+  const t=phase*60/bpm;
+  const [stage,a,b]=[["av",0,.09],["his",.09,.115],["bundles",.115,.125],["ventricles",.125,.195],["recovery",.195,60/bpm]].find(x=>t<x[2]);
+  return {mode,seconds,phase,stage,progress:(t-a)/(b-a),atrialActive:t>.14&&t<.21,origin:"reentry"};
+ }
  const block=branchBlocks[mode];
  if(block){
   const t=phase*60/bpm;
@@ -190,7 +205,7 @@ function state(seconds,bpm,mode="sinus"){
  const atrialActive=atrial!==null&&aElapsed>=0&&aElapsed<.16;
  const atrialProgress=atrialActive?Math.min(1,aElapsed/.16):0;
  let stage="rest",progress=0,blockSite=null,origin="sinus";
- if(["afib","flutter"].includes(mode)){origin="atrial";}
+ if(["afib","flutter","flutter3"].includes(mode)){origin="atrial";}
  if(mode==="vt"||mode==="pvt")origin="ventricular";
  if(mode==="av3")origin="escape";
  if(mode==="wpw")origin="accessory";

@@ -1,0 +1,34 @@
+.conduction-panel{min-width:0}
+#monitor{border-radius:17px;overflow:hidden;background:#0c1b21;color:#eef9f7;margin-top:15px;isolation:isolate}
+#anatomy{position:relative;height:clamp(360px,52vh,525px);background:radial-gradient(ellipse at 50% 46%,#334d53,#172c34 57%,#102128)}
+#monitor canvas{display:block;width:100%;height:100%;position:absolute;inset:0;background:transparent;max-width:none}
+#paths{touch-action:pan-y;cursor:grab}#paths:active{cursor:grabbing}
+#anatomy .caption,#front,#anatomy .legend{position:absolute;z-index:1}
+#anatomy .caption{top:20px;left:18px;letter-spacing:1.7px;font:700 11px system-ui;color:#c0d5d6;pointer-events:none}
+#front,#tracelead{font:650 13px system-ui;background:#162e36;border:1px solid #526b70;color:white;border-radius:9px;min-height:36px;padding:6px 11px;cursor:pointer;min-width:0;width:auto}
+#front{top:10px;right:12px}
+#anatomy .legend{bottom:12px;width:100%;display:flex;justify-content:center;gap:18px;font:550 12px system-ui;pointer-events:none}
+#anatomy .legend span:before{content:"";display:inline-block;background:#ffbf52;width:8px;height:8px;border-radius:50%;margin-right:5px}
+#anatomy .legend span:nth-child(2):before{background:#ff72bb}
+#anatomy .legend span:last-child:before{background:#79dafa}
+#tracebar{border-top:1px solid #395057;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 16px;font:600 13px system-ui}
+#tracebar label{display:flex;align-items:center;gap:7px;color:#b4cfce}
+#livephase{color:#ffe2a0;text-align:center}#windowtime{color:#a2c2c6}
+#strip{position:relative;height:132px}
+#heart-view:not(.flat){display:none}
+#monitor .legend{margin:0}
+.model-credit{font:13px/1.55 system-ui;color:#6d5846;margin:12px 0}.model-credit summary{cursor:pointer;font-weight:700}
+#phase-step:disabled{cursor:default}
+@media(max-width:600px){
+ .lab .conduction-panel{padding:12px}
+ #anatomy{height:clamp(305px,42svh,390px)}
+ #anatomy .caption{font-size:9px;left:11px;letter-spacing:1px}
+ #anatomy .legend{font-size:clamp(8px,2.45vw,11px);gap:9px}
+ #anatomy .legend span:before{margin-right:3px;width:6px;height:6px}
+ #tracebar{padding:6px 9px;font-size:11px}#tracelead{padding:4px 6px}
+ #strip{height:110px}
+ .conduction-panel .heart-mode-control{grid-template-columns:.8fr 1.25fr 1fr;gap:6px;padding:8px;margin:10px 0}
+ .heart-mode-control .conduction-speed-control,.heart-mode-control .conduction-labels-control,.heart-mode-control #play-btn{grid-column:auto;grid-row:auto}
+ .conduction-panel .heart-mode-control :is(#play-btn,select){font-size:12px;padding:4px;height:40px;margin:0}
+ .heart-mode-control label{font-size:10px}
+}
