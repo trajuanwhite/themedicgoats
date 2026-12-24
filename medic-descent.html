@@ -1,0 +1,190 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#051323"><title>Medic Descent • The Medic Goats</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#0b3043,#051323 70%);min-height:100svh;color:#effaff;font:16px system-ui,sans-serif}main{max-width:760px;margin:auto;padding:0 16px 40px}header,.row,.stats,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:19px 0}header a,button,a{color:inherit;text-decoration:none}button,input{font:inherit;border:0;border-radius:12px;min-height:46px}button{cursor:pointer;background:#16364b;color:#e5f8ff;border:1px solid #315367;padding:10px 16px;font-weight:700}button:hover{filter:brightness(1.14)}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffc267;outline-offset:3px}.brand,.tag,.depth,small{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.tag{color:#7bf4d6}.brand{font-size:13px;letter-spacing:.05em}header a:first-child,#help{font-size:14px;color:#c1d6e2}#help,.quiet{padding:4px 0;background:none;border:0;min-height:34px}
+nav{padding-bottom:15px}h1{font-size:clamp(24px,5vw,38px);letter-spacing:-.045em;margin:0}h1 span{color:#72f5d7}#mode{font-size:13px;padding:8px 12px;min-height:38px}
+.ocean{position:relative;overflow:hidden;background:#063951;border-radius:23px 23px 0 0;isolation:isolate}#sea{width:100%;display:block;min-height:208px;max-height:315px}#dark{transition:opacity 1s}.stats{position:absolute;top:0;width:100%;padding:15px 21px;background:linear-gradient(#032334bf,transparent);align-items:start}.depth{font-size:29px;letter-spacing:-.04em;text-transform:none}.depth span{font-size:16px;color:#c2eeff}.stats small{color:#c2eeff}.stats>div:last-child{text-align:right}#lights{display:flex;gap:7px;margin-top:8px}#lights i{display:block;width:17px;height:6px;border-radius:4px;background:#d2ecff47}#lights .got{background:#70ffdf;box-shadow:0 0 9px #5effd4}#lights .miss{background:#fc9e73}
+#sub{animation:float 4s ease-in-out infinite}#beacon{animation:pulse 2.2s ease-out infinite;transform-origin:515px 177px}#fish{animation:drift 12s ease-in-out infinite alternate}#scene{transition:transform 1.15s ease-in-out}#water{transition:transform 1s} @keyframes float{50%{transform:translateY(-7px) rotate(-1deg)}}@keyframes drift{to{transform:translate(75px,-12px)}}@keyframes pulse{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.65)}}
+.panel{border-radius:24px;overflow:hidden;border:1px solid #285269;background:#0b2134;box-shadow:0 22px 60px #0004}.content{padding:clamp(17px,4vw,30px)}h2{font-size:clamp(21px,4vw,30px);letter-spacing:-.025em;line-height:1.22;margin:12px 0 19px}.row{flex-wrap:wrap}.row small,footer,p,.quiet{color:#adc4d3}p,li{line-height:1.52;font-size:15px}input{min-width:0;width:100%;flex:1;color:#f3fcff;background:#041829;border:1px solid #3e6278;padding:14px}input::placeholder{color:#93abbc}.primary{background:#75f2d3;color:#052e32;border:0;font-weight:800}.wide{width:100%}.quiet{font-size:14px}.gold{color:#ffcc7d}footer{text-align:center;font-size:13px;line-height:1.6;margin-top:17px}dialog{max-width:min(460px,92vw);color:inherit;background:#0b2134;border:1px solid #4c7882;border-radius:18px;padding:22px}dialog::backdrop{background:#010d19bc}dialog a{text-decoration:underline;color:#83edd8}.line{padding:10px 0;border-top:1px solid #214153;font-size:14px}.line b{color:#77ebd6;white-space:nowrap}.line span{overflow-wrap:anywhere}.line small{display:block;font-size:10px;color:#acc4d4}.result{font-size:16px;color:#d8ebf3}#target{color:#ffd594;font-size:14px;margin:0 0 10px}#status{margin:9px 0 0;font-size:14px}#status:empty{display:none}
+@media(max-width:500px){header{padding:9px 0}.brand{font-size:11px}.stats{padding:10px 14px}main{padding:0 11px 26px}#sea{height:clamp(194px,53vw,235px);min-height:0}#lights i{width:12px}.depth{font-size:25px}.row{gap:6px}.row small,.tag{font-size:10px}button{padding:10px 13px}#answer{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main><header><a href="/games">‹ Games</a><a href="/" class="brand">THE MEDIC GOATS</a><button id="help">How to play</button></header>
+<nav><h1>Medic <span>Descent</span></h1><button id="mode">Practice</button></nav>
+<div id="target"></div>
+<section class="panel"><div class="ocean">
+<svg id="sea" viewBox="0 0 720 315" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="o" x2="0" y2="1"><stop stop-color="#118898"/><stop offset=".46" stop-color="#075574"/><stop offset="1" stop-color="#032038"/></linearGradient>
+<linearGradient id="hull" x2="0" y2="1"><stop stop-color="#ffe1a0"/><stop offset=".35" stop-color="#ffb343"/><stop offset=".8" stop-color="#ec7823"/><stop offset="1" stop-color="#a34319"/></linearGradient>
+<linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#b9ffff"/><stop offset=".4" stop-color="#32b6c3"/><stop offset="1" stop-color="#06354a"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#fffbbe" stop-opacity=".56"/><stop offset="1" stop-color="#fffbbe" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#74ffe4" stop-opacity=".6"/><stop offset="1" stop-color="#74ffe4" stop-opacity="0"/></radialGradient>
+<path id="minnow" d="M0 0Q10 -7 20 0Q10 7 0 0L-6 5V-5Z"/>
+<path id="fan" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M0 0Q4 -28 -6 -56M0 -18Q-21 -22 -21 -37M-16 -27L-30 -31M0 -29Q17 -32 18 -53M13 -39L27 -42M-4 -43L-17 -51"/>
+</defs>
+<rect width="720" height="315" fill="url(#o)"/>
+<path fill="#8cfff8" opacity=".08" d="M160 0H282L60 315H0ZM325 0H363L210 315H143ZM385 0H508L409 315H244ZM575 0H602L544 315H490Z"/>
+<rect id="dark" width="720" height="315" opacity="0" fill="#020d2b"/>
+<g id="water"><g id="fish" fill="#052e48" opacity=".7"><use href="#minnow" x="394" y="70"/><use href="#minnow" x="363" y="85"/><use href="#minnow" x="340" y="56"/><use href="#minnow" x="416" y="93"/><use href="#minnow" x="327" y="76"/></g>
+<g id="plankton" fill="#a3ecfa"></g></g>
+<path fill="#072b43" d="M0 170L58 190 141 265 240 284 385 260 516 237 567 188 697 158 720 182V315H0Z"/>
+<path fill="#051c32" d="M0 211L70 205 121 237 193 249 268 295 365 303 440 273 519 258 613 214 682 197 720 187V315H0Z"/>
+<g color="#167481"><use href="#fan" transform="translate(144 274) rotate(-20) scale(1.2)"/><use href="#fan" transform="translate(561 268) rotate(15)"/><use href="#fan" transform="translate(600 249) scale(1.4)"/></g>
+<path fill="#031626" d="M0 226L106 255 158 279 236 288 316 320H0ZM421 320L491 283 557 270 645 221 720 208V320Z"/>
+<g color="#d4775a"><use href="#fan" transform="translate(183 298) scale(.7)"/><use href="#fan" transform="translate(531 292) rotate(-12) scale(.68)"/></g>
+<g id="scene">
+<path d="M515 190V263" stroke="#6ca2ad" stroke-width="2" stroke-dasharray="5 4"/><circle cx="515" cy="177" r="65" fill="url(#halo)"/><circle id="beacon" cx="515" cy="177" r="29" fill="none" stroke="#79ffe4" stroke-width="2"/><rect x="504" y="166" width="22" height="28" rx="6" fill="#123950" stroke="#82fae3" stroke-width="2"/><path d="M510 179H520M515 174V184" stroke="#a0ffe5" stroke-width="3"/>
+</g>
+<g id="sub"><g transform="translate(316 165)">
+<path fill="url(#beam)" d="M74 -4L230 -58V81L74 7Z"/>
+<g fill="none" stroke="#8fd3df" opacity=".6" stroke-width="2"><circle cx="-117" cy="-15" r="5"/><circle cx="-132" cy="-33" r="3"/><circle cx="-98" cy="-23" r="3"/><circle cx="-110" cy="-49" r="7"/></g>
+<path d="M-30 30V48H37V30M-47 48H52" fill="none" stroke="#152c3d" stroke-width="8" stroke-linecap="round"/>
+<path d="M-11 -33V-58H5" fill="none" stroke="#172c3a" stroke-width="9" stroke-linejoin="round"/><rect x="0" y="-65" width="12" height="14" rx="4" fill="#f5a038"/>
+<rect x="-43" y="-47" width="62" height="28" rx="13" fill="url(#hull)"/>
+<path d="M-62 -14L-94 -31V28L-62 14Z" fill="#e78228" stroke="#102737" stroke-width="5"/><rect x="-104" y="-15" width="18" height="30" rx="5" fill="#122f41"/>
+<rect x="-76" y="-39" width="150" height="78" rx="39" fill="url(#hull)" stroke="#132e3c" stroke-width="4"/>
+<path d="M-56 -21H-11" stroke="#fff4ca" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+<circle cx="32" r="32" fill="#0c3043" stroke="#f5c268" stroke-width="3"/><circle cx="32" r="24" fill="url(#glass)"/><path d="M15 -5Q18 -17 32 -18" fill="none" stroke="#eafcff" stroke-width="4" stroke-linecap="round"/>
+<circle cx="-33" r="17" fill="#fff5db"/><path d="M-33 -11V11M-44 0H-22" stroke="#c34437" stroke-width="7"/>
+<rect x="69" y="-9" width="11" height="20" rx="4" fill="#fff9bd" stroke="#4e5b55" stroke-width="3"/>
+</g></g></svg>
+<div class="stats"><div><small>Depth</small><div class="depth"><b id="meters">0</b> <span>m</span></div></div><div><small id="signal"></small><div id="lights"></div></div></div></div>
+<div class="content" id="stage"></div></section>
+<footer id="foot"></footer>
+<dialog id="rules"><h2>Recover five signals</h2><p>Answer five EMS prompts. Each accepts several answers. Enter one per signal. You get a second try if your answer isn’t in the bank.</p><p>Each match earns 100–300 m. Less common picks go deeper. Until a prompt has 20 correct daily picks from prior days, it uses preset starter values. A pick at or below a quarter of its equal share earns 300 m. A pick over 1.4 times its equal share earns 100 m. Practice and offline scoring use starter values.</p><p>Daily play resets at midnight Central. Your progress stays in this browser. Only the prompt number and matching choice number go to the daily tally. Practice stays local.</p><p>Share your depth to challenge your crew. No answers are included.</p><p>For study only. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction">Anatomy reference ↗</a></p><button class="wide primary" id="close">Got it</button></dialog>
+</main><script>
+// Answer IDs are the positions in each list. Append only to preserve historical counts.
+const bank=[
+['Cardiology','Name one of the four heart valves.','mitral|bicuspid|left av|left atrioventricular;aortic|aortic semilunar;tricuspid|right av|right atrioventricular;pulmonary|pulmonic|pulmonary semilunar','valve'],
+['Cardiology','Name a chamber of the heart.','left ventricle|lv;right ventricle|rv;left atrium|la;right atrium|ra'],
+['12-lead ECG','Name one of the six limb leads on a standard ECG.','II|2|two;I|1|one;III|3|three;aVF;aVL;aVR','lead'],
+['12-lead ECG','Name a standard chest lead from a 12-lead ECG.','V1;V2;V3;V4;V5;V6','lead'],
+['Cardiology','Name a valve between an atrium and a ventricle.','mitral|bicuspid|left av|left atrioventricular;tricuspid|right av|right atrioventricular','valve'],
+['Anatomy','Name one of the eight carpal bones of the wrist.','scaphoid|navicular;lunate;triquetrum|triquetral;pisiform;trapezium;trapezoid;capitate;hamate','bone'],
+['Trauma','Name a bone of the arm or forearm, between shoulder and wrist.','humerus;radius;ulna','bone'],
+['Trauma','Name a bone of the thigh, kneecap or lower leg.','femur|thighbone;tibia|shinbone;fibula;patella|kneecap','bone'],
+['Anatomy','Name a region of the spine, including the fused regions.','cervical|c spine|c;lumbar|l spine|l;thoracic|t spine|t;sacral|sacrum|s;coccygeal|coccyx|tailbone|co','spine'],
+['Anatomy','Name one of the seven tarsal bones of the foot.','talus;calcaneus|heel bone;navicular;cuboid;medial cuneiform|first cuneiform;intermediate cuneiform|middle cuneiform|second cuneiform;lateral cuneiform|third cuneiform','bone'],
+['Assessment','Name one of the three components scored in the Glasgow Coma Scale.','eye opening|eye|eyes|eye response|ocular|e;verbal response|verbal|speech|v;motor response|motor|movement|m'],
+['Assessment','Name a level of responsiveness from AVPU.','alert|a;voice|verbal|responds to voice|verbal stimuli|v;pain|responds to painful stimuli|painful stimuli|responds to pain|p;unresponsive|unconscious|u'],
+['Patient history','Give one of the six history categories in SAMPLE.','allergies|allergy;medications|meds|medication;signs and symptoms|symptoms|signs symptoms|signs|signs & symptoms;past medical history|pmh|medical history|pertinent past history|history|past history;last oral intake|last meal|last intake|last food or drink;events|events leading up|events leading up to illness or injury|events leading to injury|events leading up to the event'],
+['Patient history','What can a letter in OPQRST stand for in a pain assessment?','onset;severity|scale;quality;radiation|region|region radiation|radiates;time|timing|duration;provocation|palliation|provocation palliation|provoke|provoking factors|provocation and palliation'],
+['Assessment','Name a component of the Cincinnati Prehospital Stroke Scale.','facial droop|facial drooping|face|facial asymmetry|smile;arm drift|arms|arm weakness|pronator drift;speech|abnormal speech|slurred speech|speech abnormality'],
+['Airway','Name a lobe of the right lung.','upper|superior|rul|right upper|right superior;lower|inferior|rll|right lower|right inferior;middle|rml|right middle','lobe'],
+['Airway','Name a lobe of the left lung.','upper|superior|lul|left upper|left superior;lower|inferior|lll|left lower|left inferior','lobe'],
+['Airway','Name one of the three regions of the pharynx.','oropharynx|oral pharynx;nasopharynx|nasal pharynx;laryngopharynx|hypopharynx|laryngeal pharynx'],
+['Airway','Name an unpaired cartilage of the larynx.','thyroid|thyroid cartilage;cricoid|cricoid cartilage;epiglottis|epiglottic|epiglottic cartilage'],
+['Airway','Name one of the paired laryngeal cartilages.','arytenoid|arytenoids;corniculate|corniculates;cuneiform|cuneiforms','cartilage'],
+['Neurology','Name one of the twelve cranial nerves by name.','vagus;optic;olfactory;facial;trigeminal;oculomotor;trochlear;abducens|abducent;vestibulocochlear|auditory|acoustic;glossopharyngeal;accessory|spinal accessory;hypoglossal','nerve'],
+['Neurology','Name a meningeal layer surrounding the brain.','dura mater|dura;arachnoid mater|arachnoid|arachnoid membrane;pia mater|pia'],
+['Neurology','Name one of the three parts of the brainstem.','medulla oblongata|medulla;pons;midbrain|mesencephalon'],
+['Blood types','Name an ABO blood group, without the Rh factor.','O|type o;A|type a;B|type b;AB|type ab'],
+['Blood types','Name one of the eight common ABO/Rh blood types. Include positive or negative.','O−|o negative|o neg;O+|o positive|o pos;A+|a positive|a pos;B+|b positive|b pos;AB+|ab positive|ab pos;A−|a negative|a neg;B−|b negative|b neg;AB−|ab negative|ab neg']
+].map(([topic,ask,list,unit],id)=>({id,topic,ask,unit,answers:list.split(';').map(s=>s.split('|'))}));
+function norm(s){return s.toLowerCase().trim().replace(/[−–]/g,'-').replace(/^the /,'').replace(/[^a-z0-9+-]/g,'')}
+function match(q,s){
+ let t=norm(s);
+ if(q.unit)t=t.replace(new RegExp('^'+q.unit+'|'+q.unit+'$','g'),'');
+ return q.answers.findIndex(group=>group.some(a=>norm(a)===norm(s)||norm(a)===t));
+}
+const $=id=>document.getElementById(id);
+function central(){
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts();
+ return ['year','month','day'].map(k=>parts.find(x=>x.type===k).value).join('-');
+}
+const day=central(),key='mg.descent.v1.'+day;
+function newRun(daily){
+ let seed=daily?Math.floor(Date.parse(day)/86400000):Math.floor(Math.random()*2147483646)+1;
+ const rand=()=>{seed=seed*48271%2147483647;return seed/2147483647};
+ for(let i=0;i<4;i++)rand();
+ const ids=[0,1,2,3,4].map(i=>i*5+Math.floor(rand()*5));
+ for(let i=4;i;i--){const j=Math.floor(rand()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ return {ids,log:[],tries:0,feedback:false};
+}
+let daily,practice,busy=false,saved=true,anim;
+try{daily=JSON.parse(localStorage.getItem(key))}catch{}
+daily=daily||newRun(true);
+let run=daily;
+const depth=()=>run.log.reduce((a,x)=>a+x.m,0);
+function save(){if(run===daily)try{localStorage.setItem(key,JSON.stringify(run))}catch{saved=false}}
+const goal=location.hash.match(/^#(\d{4}-\d\d-\d\d)-(\d{1,4})$/);
+$('plankton').innerHTML=Array.from({length:76},()=>'<circle cx="'+Math.random()*720+'" cy="'+Math.random()*430+'" r="'+(.35+Math.random()*1.45)+'" opacity="'+(.14+Math.random()*.45)+'"/>').join('');
+$('help').onclick=()=>$('rules').showModal();$('close').onclick=()=>$('rules').close();
+$('mode').onclick=()=>{if(busy)return;run=run===daily?(practice||=newRun(false)):daily;render()};
+function hud(animate){
+ const d=depth(),n=run.log.length,prev=animate?d-run.log[n-1].m:d;
+ $('mode').textContent=run===daily?'Practice':'Back to daily';
+ $('signal').textContent=n===5?'Dive complete':'Signal '+(n+(run.feedback?0:1))+' / 5';
+ $('lights').innerHTML=run.ids.map((_,i)=>'<i class="'+(i>=n?'':run.log[i].m?'got':'miss')+'"></i>').join('');
+ $('dark').setAttribute('opacity',d/1950);
+ $('water').style.transform='translateY(-'+d/15+'px)';
+ cancelAnimationFrame(anim);
+ const start=performance.now(),motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function count(now){const t=motion&&d!==prev?Math.min(1,(now-start)/950):1;
+ $('meters').textContent=Math.round(prev+(d-prev)*(1-(1-t)**3)).toLocaleString('en-US');
+ if(t<1)anim=requestAnimationFrame(count)}
+ count(start);
+ if(animate&&d>prev&&motion&&$('scene').animate)$('scene').animate([{transform:'translateY(0)'},{transform:'translate(-30px,-270px)',opacity:0,offset:.48},{transform:'translateY(200px)',opacity:0,offset:.52},{transform:'translateY(0)',opacity:1}],{duration:1150});
+ $('target').textContent=goal&&run===daily&&+goal[2]<=1500?(goal[1]===day?'Crew challenge · Beat '+goal[2]+' m':'This challenge has ended. Try today’s dive.'):'';
+ $('foot').textContent=run===daily?'Daily dive · '+day+' · Resets at midnight Central'+(saved?'':' · Progress cannot be saved'):'Practice dive · Preset scoring · Your daily dive is saved separately';
+}
+function render(animate=false){
+ hud(animate);
+ const n=run.log.length,stage=$('stage');
+ if(run.feedback){
+  const r=run.log[n-1],q=bank[run.ids[n-1]],word=q.answers[r.pick]?.[0];
+  stage.innerHTML='<div class="tag">'+(r.m?'Signal recovered · +'+r.m+' m':'Signal missed · 0 m')+'</div><h2>'+(word||'Keep exploring')+'</h2><p class="result">'+q.ask+'</p><p id="why"></p><p>Other accepted answers · '+q.answers.filter((a,i)=>i!==r.pick).map(a=>a[0]).join(', ')+'</p><button class="primary wide" id="next">'+(n===5?'See dive report':'Next signal ↓')+'</button>';
+  $('why').textContent=r.m?(r.live?'Picked '+r.picks+' times in '+r.total+' prior correct responses.':'Starter score · '+r.m+' m'):(r.skip?'You passed this signal.':'No match in this answer bank.');
+  $('next').onclick=()=>{run.feedback=false;save();render()};
+  return;
+ }
+ if(n===5){
+  const d=depth(),hits=run.log.filter(r=>r.m).length;
+  stage.innerHTML='<div class="tag">'+(run===daily?'Daily':'Practice')+' dive report</div><h2>'+d.toLocaleString('en-US')+' m · '+hits+' of 5 recovered</h2>'+run.log.map((r,i)=>{const q=bank[run.ids[i]];return '<div class="line"><span><small>'+q.topic+'</small>'+(q.answers[r.pick]?.[0]||'Missed')+'</span><b>+'+r.m+' m</b></div>'}).join('')+'<p id="compare"></p>'+(run===daily?'<button id="share" class="primary wide">Challenge your crew ↗</button>':'')+'<p id="status" role="status"></p><button class="wide" id="again">New practice dive</button>';
+  if(run===daily&&goal&&goal[1]===day&&+goal[2]<=1500)$('compare').textContent=d==goal[2]?'You tied!':Math.abs(d-goal[2])+' m '+(d>goal[2]?'ahead of':'behind')+' your crew challenge.';
+  $('again').onclick=()=>{run=practice=newRun(false);render()};
+  if($('share'))$('share').onclick=async()=>{
+   const url=location.origin+location.pathname+'#'+day+'-'+d, text='Medic Descent · '+hits+'/5 signals · '+d+' m. Can you beat my depth?';
+   try{if(navigator.share)await navigator.share({title:'Medic Descent',text,url});else{await navigator.clipboard.writeText(text+' '+url);$('status').textContent='Challenge copied.'}}
+   catch(e){if(e.name!=='AbortError')$('status').textContent=text+' '+url}
+  };
+  return;
+ }
+ const q=bank[run.ids[n]];
+ stage.innerHTML='<div class="row"><span class="tag">'+q.topic+'</span><small>'+q.answers.length+' possible answers</small></div><h2 id="prompt">'+q.ask+'</h2><form class="row"><input required id="answer" aria-labelledby="prompt" maxlength="64" autocomplete="off" placeholder="Type one answer…" enterkeyhint="go"><button class="primary" id="go">Dive ↓</button></form><p id="status" class="gold" role="status"></p><div class="row"><small>'+(run.tries?'Last try':'Rarer picks go deeper')+'</small><button class="quiet" id="pass">Pass →</button></div>';
+ if(run.tries)$('status').textContent='No match yet. Try another name or check spelling.';
+ $('pass').onclick=()=>submit(q,-1,true);
+ stage.querySelector('form').onsubmit=e=>{e.preventDefault();if(busy||!$('answer').value.trim())return;
+ const j=match(q,$('answer').value);
+ if(j<0&&!run.tries){run.tries=1;save();render();$('answer').focus();return}
+ submit(q,j,false)};
+}
+async function submit(q,pick,skip){
+ if(busy)return;busy=true;
+ $('go').disabled=$('mode').disabled=$('pass').disabled=$('answer').disabled=true;
+ const r={pick,skip,m:0};
+ if(pick>=0){
+  r.m=100+50*Math.round(4*pick/(q.answers.length-1));
+  if(run===daily){
+   $('status').textContent='Checking previous dives…';
+   const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),2600);
+   try{
+    const res=await fetch('https://jjzjqjvdnaeuftptvmyw.supabase.co/rest/v1/rpc/medic_descent_pick',{method:'POST',headers:{apikey:'sb_publishable_QPQY6u-wJBKULuaEgsG4lA_KiWCwhN4','Content-Type':'application/json'},body:JSON.stringify({p_prompt:q.id,p_choice:pick}),signal:ctl.signal});
+    if(res.ok){
+     const {total,picks}=await res.json();
+     if(total>=20&&picks>=0&&picks<=total){
+      const ratio=picks*q.answers.length/total;
+      Object.assign(r,{live:true,total,picks,m:ratio<=.25?300:ratio<=.6?250:ratio<=1?200:ratio<=1.4?150:100});
+     }
+    }
+   }catch{}finally{clearTimeout(timeout)}
+  }
+ }
+ run.log.push(r);run.feedback=true;run.tries=0;busy=false;$('mode').disabled=false;save();render(true);
+}
+render();
+window.addEventListener('pageshow',()=>{if(central()!==day)location.reload()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&central()!==day)location.reload()});
+setInterval(()=>{if(!document.hidden&&central()!==day)location.reload()},30000);
+
+</script></body></html>
