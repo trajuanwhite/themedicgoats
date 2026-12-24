@@ -7,13 +7,14 @@
 <meta name="description" content="Practice interpreting clinical 12-leads and recorded monitor rhythms with The Medic Goats.">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/ecg-simulator.css?v=8">
+<link rel="stylesheet" href="/ecg-explorer.css?v=1">
 </head>
 <body>
 <header class="site-header"><a class="brand" href="/">THE MEDIC GOATS</a><nav><a class="navlink" href="/training">Training</a><a class="navlink" href="/games">Games</a><a class="navlink" href="/">Home</a></nav></header>
 <main class="ecg-simulator">
   <a class="navlink" href="/training">← Training</a>
   <h1>12-Lead ECG Simulator</h1>
-  <p>Explore clinical 12-leads and two-channel monitor recordings.</p>
+  <p>Select a lead to explore its 3D view and measure the tracing below.</p>
 <section class="card simulator-viewer" id="reference-ecg" aria-label="Clinical ECG recordings">
 <div class="simulator-modes" role="group" aria-label="Simulator mode">
  <button type="button" id="ecg-browse-mode" aria-pressed="true">Browse recordings</button>
@@ -80,6 +81,8 @@
 <script src="/ecg-lab-paper-grid.js?v=1"></script>
 <script src="/ecg-lab-clinical-viewer.js?v=24"></script>
 <script src="/ecg-simulator-feedback.js?v=3"></script>
+<script src="/ecg-explorer.js?v=1"></script>
 <script src="/ecg-lab-library.js?v=16"></script>
 </body>
 </html>
+
