@@ -1,0 +1,51 @@
+.lab .hero{padding:clamp(22px,4vw,36px);background:linear-gradient(115deg,#201916,#37261e)}
+.lab .hero h1{font-size:clamp(36px,5vw,54px)}
+.lab .hero p{margin:0;max-width:750px}
+.lab .tabs{gap:6px;margin:14px 0}
+.lab .tabs button{font-size:14px;padding:10px 12px}
+#airway3d{padding:clamp(12px,2vw,22px)}
+#airway3d button,#airway3d select{font-size:14px;min-height:38px;padding:8px 11px;font-weight:600}
+#airway3d button[aria-pressed=true]{background:#73482f;color:white;border-color:#73482f}
+#airway3d :focus-visible{outline:3px solid #169887;outline-offset:2px}
+#airway3d h2{margin:4px 0 0;font-size:clamp(23px,3vw,30px);letter-spacing:-.035em}
+#airway3d h3{font-size:19px;margin:15px 0 6px}
+#airway3d p{font-size:14px;line-height:1.5;margin:4px 0}
+#airway3d .kicker{color:#916546;font-size:11px}
+.av-head,.av-vitals,.av-caption,.av-legend,.av-foot,.av-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.av-group,.av-play,.av-steps,#av-parts{display:flex;gap:6px;align-items:center}
+.av-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:15px}
+.av-stage{position:relative;min-width:0;overflow:hidden;border-radius:17px;background:radial-gradient(ellipse at 50% 56%,#344948,#151e23 79%);color:white;min-height:440px}
+#av-lung{width:100%;height:calc(100% - 78px);position:absolute;top:46px;display:block;cursor:grab;touch-action:none}
+.av-legend,.av-foot{position:absolute;left:14px;right:14px;z-index:1}
+.av-legend{top:10px;font-size:14px;font-weight:700}
+#airway3d .av-legend button{background:#ffffff0f;color:white;border-color:#ffffff45;font-size:12px;min-height:32px}
+.av-foot{bottom:13px;font-size:11px;color:#ccdbdb}
+#av-loading{position:absolute;top:46%;left:10%;width:80%;text-align:center}
+.av-info{min-width:0;align-self:center}
+.av-screen{border-radius:16px;padding:14px 16px;background:#101e1d;color:#bcd8ce;font-size:12px}
+.av-screen svg{width:100%;display:block;max-height:158px;margin:8px auto}
+.av-vitals strong{font-size:26px;color:#86f4cb;margin:0 3px}
+.av-caption{font-variant-numeric:tabular-nums}
+.av-play{margin:12px 0;gap:10px}
+#av-seek{min-width:0;flex:1}
+#av-pause{min-width:82px}
+#airway3d .av-steps button{flex:1;padding:6px 2px;font-size:13px}
+.av-tour{margin-top:16px;padding:14px;background:#f7f1e8;border-radius:14px}
+#av-parts{flex-wrap:wrap;margin:10px 0}
+#av-desc{font-size:14px;line-height:1.55}
+.av-bottom{margin:15px 0}
+.av-bottom p{flex:1 1 310px}
+#airway3d details{font-size:13px;color:#695448}
+#airway3d summary{cursor:pointer}
+@media(max-width:760px){
+ .av-layout{grid-template-columns:1fr;gap:10px}
+ .av-stage{min-height:clamp(295px,88vw,385px)}
+ .lab .tabs{flex-wrap:nowrap;overflow:auto;padding-bottom:5px}
+ .lab .tabs button{white-space:nowrap}
+ .lab .tabs button[aria-selected=true]{position:relative}
+ #airway3d .av-steps button{font-size:12px}
+ .av-screen svg{max-height:112px}
+ .av-foot{font-size:10px;left:9px;right:9px}
+ .av-tour{padding:10px}
+ #airway3d .av-tour button{font-size:13px}
+}
