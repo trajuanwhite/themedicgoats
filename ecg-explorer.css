@@ -1,0 +1,34 @@
+#lead-study{margin:16px 0;color:#402f29;font-size:14px}
+#lead-study[hidden]{display:none}
+#lead-study .study-grid{display:grid;grid-template-columns:minmax(235px,28%) minmax(0,1fr);gap:14px}
+#lead-study .study-heart{background:radial-gradient(ellipse at top,#64453c,#281e1e 75%);border-radius:16px;color:#fff6ec;padding:14px;position:relative}
+#lead-study .study-heart canvas{display:block;width:100%;height:212px;cursor:grab;touch-action:none}
+#lead-study h3{font-weight:700;line-height:1.3;margin:0;color:inherit;font-size:19px}
+#lead-study p{font-size:13px;line-height:1.45;margin:6px 0}
+#lead-study .study-heart p{color:#ebd7c7}
+#lead-study .study-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+#lead-study .study-bar strong{margin-right:auto}
+#lead-study button,#lead-study select{line-height:1.2;font-family:inherit;font-size:14px;font-weight:600;border-radius:9px;background:#fffaf5;color:#493128;border:1px solid #d9c5b6;padding:8px 11px;min-height:38px;cursor:pointer}
+#lead-study button[aria-pressed=true]{background:#683e30;color:white;border-color:#683e30}
+#lead-study .study-heart button{background:#ffffff12;color:#fff;border-color:#ffffff55}
+#lead-study .study-heart .study-bar{margin:0}
+#lead-study .study-paper{border:1px solid #d8bdb0;border-radius:12px;overflow:auto;background:#fffafa;overscroll-behavior:contain}
+#study-wave{display:block;touch-action:none;cursor:crosshair}
+#lead-study .study-time{display:flex;align-items:center;gap:12px;font-size:12px;margin:10px 0;font-variant-numeric:tabular-nums}
+#lead-study input{flex:1;min-width:0;width:100%;accent-color:#815139}
+#lead-study .study-tools{min-width:0;background:#f8f2eb;border-radius:16px;padding:14px}
+#lead-study output{font-weight:700;font-variant-numeric:tabular-nums;color:#10635f}
+#lead-study .study-read{margin:0;justify-content:space-between}
+#lead-study details{font-size:12px;margin-top:8px;color:#705649}
+#lead-study summary{cursor:pointer}
+#lead-study .study-heart small{color:#ffce87}
+#lead-study :focus-visible{outline:3px solid #2a9793;outline-offset:2px}
+@media(max-width:800px){
+ #lead-study .study-grid{grid-template-columns:minmax(0,1fr)}
+ #lead-study .study-heart{display:grid;grid-template-columns:44% 1fr;gap:10px;align-items:center}
+ #lead-study .study-heart canvas{height:164px}
+ #lead-study .study-heart .study-bar{grid-column:1/-1}
+ #lead-study .study-tools{padding:10px}
+ #lead-study .study-bar{gap:5px}
+ #lead-study button,#lead-study select{padding:8px}
+}
