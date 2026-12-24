@@ -1,15 +1,40 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#051323"><title>Medic Descent • The Medic Goats</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f4f1eb"><title>Medic Descent • The Medic Goats</title>
+<link rel="stylesheet" href="/styles.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#0b3043,#051323 70%);min-height:100svh;color:#effaff;font:16px system-ui,sans-serif}main{max-width:760px;margin:auto;padding:0 16px 40px}header,.row,.stats,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:19px 0}header a,button,a{color:inherit;text-decoration:none}button,input{font:inherit;border:0;border-radius:12px;min-height:46px}button{cursor:pointer;background:#16364b;color:#e5f8ff;border:1px solid #315367;padding:10px 16px;font-weight:700}button:hover{filter:brightness(1.14)}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffc267;outline-offset:3px}.brand,.tag,.depth,small{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.tag{color:#7bf4d6}.brand{font-size:13px;letter-spacing:.05em}header a:first-child,#help{font-size:14px;color:#c1d6e2}#help,.quiet{padding:4px 0;background:none;border:0;min-height:34px}
-nav{padding-bottom:15px}h1{font-size:clamp(24px,5vw,38px);letter-spacing:-.045em;margin:0}h1 span{color:#72f5d7}#mode{font-size:13px;padding:8px 12px;min-height:38px}
-.ocean{position:relative;overflow:hidden;background:#063951;border-radius:23px 23px 0 0;isolation:isolate}#sea{width:100%;display:block;min-height:208px;max-height:315px}#dark{transition:opacity 1s}.stats{position:absolute;top:0;width:100%;padding:15px 21px;background:linear-gradient(#032334bf,transparent);align-items:start}.depth{font-size:29px;letter-spacing:-.04em;text-transform:none}.depth span{font-size:16px;color:#c2eeff}.stats small{color:#c2eeff}.stats>div:last-child{text-align:right}#lights{display:flex;gap:7px;margin-top:8px}#lights i{display:block;width:17px;height:6px;border-radius:4px;background:#d2ecff47}#lights .got{background:#70ffdf;box-shadow:0 0 9px #5effd4}#lights .miss{background:#fc9e73}
+main{max-width:780px;padding:28px 20px 40px}
+.row,.stats,.line,.titlebar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;border:1px solid var(--line);border-radius:14px;min-height:46px}
+button{cursor:pointer;color:var(--ink);background:white;padding:10px 16px;font-weight:800}
+button:hover{filter:brightness(.94)}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #ae703a;outline-offset:3px}
+.tag,.depth,small{font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.tag{color:#785337}#help,.quiet{padding:4px 0;background:none;border:0;min-height:38px}
+.titlebar{margin:0 0 20px}h1{font-size:clamp(30px,6vw,52px);letter-spacing:-.055em;margin:5px 0 0;line-height:1}
+#mode{font-size:14px;padding:9px 14px;min-height:40px}
+.ocean{color:white;filter:saturate(.66) sepia(.17);position:relative;overflow:hidden;background:#063951;border-radius:23px 23px 0 0;isolation:isolate}#sea{width:100%;display:block;min-height:208px;max-height:315px}#dark{transition:opacity 1s}.stats{position:absolute;top:0;width:100%;padding:15px 21px;background:linear-gradient(#032334bf,transparent);align-items:start}.depth{font-size:29px;letter-spacing:-.04em;text-transform:none}.depth span{font-size:16px;color:#c2eeff}.stats small{color:#c2eeff}.stats>div:last-child{text-align:right}#lights{display:flex;gap:7px;margin-top:8px}#lights i{display:block;width:17px;height:6px;border-radius:4px;background:#d2ecff47}#lights .got{background:#70ffdf;box-shadow:0 0 9px #5effd4}#lights .miss{background:#fc9e73}
 #sub{animation:float 4s ease-in-out infinite}#beacon{animation:pulse 2.2s ease-out infinite;transform-origin:515px 177px}#fish{animation:drift 12s ease-in-out infinite alternate}#scene{transition:transform 1.15s ease-in-out}#water{transition:transform 1s} @keyframes float{50%{transform:translateY(-7px) rotate(-1deg)}}@keyframes drift{to{transform:translate(75px,-12px)}}@keyframes pulse{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:scale(1.65)}}
-.panel{border-radius:24px;overflow:hidden;border:1px solid #285269;background:#0b2134;box-shadow:0 22px 60px #0004}.content{padding:clamp(17px,4vw,30px)}h2{font-size:clamp(21px,4vw,30px);letter-spacing:-.025em;line-height:1.22;margin:12px 0 19px}.row{flex-wrap:wrap}.row small,footer,p,.quiet{color:#adc4d3}p,li{line-height:1.52;font-size:15px}input{min-width:0;width:100%;flex:1;color:#f3fcff;background:#041829;border:1px solid #3e6278;padding:14px}input::placeholder{color:#93abbc}.primary{background:#75f2d3;color:#052e32;border:0;font-weight:800}.wide{width:100%}.quiet{font-size:14px}.gold{color:#ffcc7d}footer{text-align:center;font-size:13px;line-height:1.6;margin-top:17px}dialog{max-width:min(460px,92vw);color:inherit;background:#0b2134;border:1px solid #4c7882;border-radius:18px;padding:22px}dialog::backdrop{background:#010d19bc}dialog a{text-decoration:underline;color:#83edd8}.line{padding:10px 0;border-top:1px solid #214153;font-size:14px}.line b{color:#77ebd6;white-space:nowrap}.line span{overflow-wrap:anywhere}.line small{display:block;font-size:10px;color:#acc4d4}.result{font-size:16px;color:#d8ebf3}#target{color:#ffd594;font-size:14px;margin:0 0 10px}#status{margin:9px 0 0;font-size:14px}#status:empty{display:none}
-@media(max-width:500px){header{padding:9px 0}.brand{font-size:11px}.stats{padding:10px 14px}main{padding:0 11px 26px}#sea{height:clamp(194px,53vw,235px);min-height:0}#lights i{width:12px}.depth{font-size:25px}.row{gap:6px}.row small,.tag{font-size:10px}button{padding:10px 13px}#answer{font-size:16px}}
+.panel{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 14px 38px #3929180b}
+.content{padding:clamp(18px,4vw,30px)}h2{font-size:clamp(22px,4vw,31px);letter-spacing:-.035em;line-height:1.18;margin:14px 0 20px}
+.row{flex-wrap:wrap}.row small,footer,p,.quiet{color:var(--muted)}p,li{line-height:1.55;font-size:15px}
+input{min-width:0;width:100%;flex:1;color:var(--ink);background:#fcfaf7;border-color:#ccc2b6;padding:14px}input::placeholder{color:#766d61}
+.primary{background:var(--dark);color:white;border-color:var(--dark);font-weight:800}.wide{width:100%}.quiet{font-size:14px}
+.gold{color:#88451d}#foot{text-align:center;font-size:13px;line-height:1.6;margin:0;border:none;padding:16px 0}
+dialog{max-width:min(450px,92vw);color:var(--ink);background:white;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 50px #0002}
+dialog::backdrop{background:#17130f85}dialog a{text-decoration:underline;color:#744626}
+.line{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.line b{color:var(--good);white-space:nowrap}.line span{overflow-wrap:anywhere}.line small{display:block;font-size:10px;color:var(--muted)}
+.result{font-size:16px;color:var(--ink)}#target{color:#754d2e;font-size:14px;margin:0 0 10px}#status{margin:9px 0 0;font-size:14px}#status:empty{display:none}
+#correction h2{overflow-wrap:anywhere;margin:10px 0 18px}#correction button{flex:1 1 120px}
+#correction .row{gap:9px}#correction p{font-size:14px;margin-bottom:0}
+@media(max-width:500px){header.site-header{height:58px;padding:0 14px}
+.site-header nav{gap:8px}.site-header .brand{font-size:12px;letter-spacing:.04em}#help,.site-header .navlink{font-size:13px}
+.stats{padding:10px 14px}main{padding:18px 12px 26px}.titlebar{margin-bottom:15px}
+#sea{height:clamp(194px,53vw,235px);min-height:0}#lights i{width:12px}.depth{font-size:25px}.row{gap:6px}.row small,.tag{font-size:10px}button{padding:10px 13px}#answer{font-size:16px}
+#mode{font-size:13px;padding:8px 10px}#correction button{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
-<body><main><header><a href="/games">‹ Games</a><a href="/" class="brand">THE MEDIC GOATS</a><button id="help">How to play</button></header>
-<nav><h1>Medic <span>Descent</span></h1><button id="mode">Practice</button></nav>
+<body><header class="site-header"><a href="/" class="brand">THE MEDIC GOATS</a><nav><a class="navlink" href="/games">Games</a><button id="help">How to play</button></nav></header>
+<main><div class="titlebar"><div><div class="kicker" id="label">DAILY EMS TRIVIA</div><h1>Medic Descent</h1></div><button id="mode">Practice</button></div>
 <div id="target"></div>
 <section class="panel"><div class="ocean">
 <svg id="sea" viewBox="0 0 720 315" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -51,7 +76,8 @@ nav{padding-bottom:15px}h1{font-size:clamp(24px,5vw,38px);letter-spacing:-.045em
 <div class="stats"><div><small>Depth</small><div class="depth"><b id="meters">0</b> <span>m</span></div></div><div><small id="signal"></small><div id="lights"></div></div></div></div>
 <div class="content" id="stage"></div></section>
 <footer id="foot"></footer>
-<dialog id="rules"><h2>Recover five signals</h2><p>Answer five EMS prompts. Each accepts several answers. Enter one per signal. You get a second try if your answer isn’t in the bank.</p><p>Each match earns 100–300 m. Less common picks go deeper. Until a prompt has 20 correct daily picks from prior days, it uses preset starter values. A pick at or below a quarter of its equal share earns 300 m. A pick over 1.4 times its equal share earns 100 m. Practice and offline scoring use starter values.</p><p>Daily play resets at midnight Central. Your progress stays in this browser. Only the prompt number and matching choice number go to the daily tally. Practice stays local.</p><p>Share your depth to challenge your crew. No answers are included.</p><p>For study only. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction">Anatomy reference ↗</a></p><button class="wide primary" id="close">Got it</button></dialog>
+<dialog id="correction" aria-labelledby="checkTitle" aria-describedby="checkText"><div class="tag">Check spelling</div><h2 id="checkTitle"></h2><div class="row"><button id="confirmPick" class="primary">Yes, dive ↓</button><button id="editPick">Edit answer</button></div><p id="checkText">Editing keeps your current try.</p></dialog>
+<dialog id="rules"><h2>Recover five signals</h2><p>Answer five EMS prompts. Each accepts several answers. Enter one per signal. If a spelling looks close, confirm the suggestion or edit your answer without losing a try. You get a second try if your answer isn’t in the bank.</p><p>Each match earns 100–300 m. Less common picks go deeper. Until a prompt has 20 correct daily picks from prior days, it uses preset starter values. A pick at or below a quarter of its equal share earns 300 m. A pick over 1.4 times its equal share earns 100 m. Practice and offline scoring use starter values.</p><p>Daily play resets at midnight Central. Your progress stays in this browser. Only the prompt number and matching choice number go to the daily tally. Practice stays local.</p><p>Share your depth to challenge your crew. No answers are included.</p><p>For study only. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction">Anatomy reference ↗</a></p><button class="wide primary" id="close">Got it</button></dialog>
 </main><script>
 // Answer IDs are the positions in each list. Append only to preserve historical counts.
 const bank=[
@@ -87,6 +113,43 @@ function match(q,s){
  if(q.unit)t=t.replace(new RegExp('^'+q.unit+'|'+q.unit+'$','g'),'');
  return q.answers.findIndex(group=>group.some(a=>norm(a)===norm(s)||norm(a)===t));
 }
+// Restricted to the active prompt. Short codes and numerical leads require exact answers.
+function editDistance(a,b){
+ const d=Array.from({length:a.length+1},(_,i)=>[i]);
+ for(let j=0;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+Number(a[i-1]!==b[j-1]));
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+ }
+ return d[a.length][b.length];
+}
+function suggest(q,raw){
+ const input=norm(raw);
+ if(input.length<3||/[^a-z]/.test(input)||match(q,raw)>=0)return -1;
+ const forms=[input];
+ if(q.unit)forms.push(input.replace(new RegExp('^'+q.unit+'|'+q.unit+'$','g'),''));
+ const scores=q.answers.map(group=>{
+  let best=Infinity;
+  for(const alias of group){
+   const b=norm(alias);
+   if(b.length<4||/[^a-z]/.test(b))continue;
+   for(const a of forms){
+    const n=Math.min(a.length,b.length);
+    if(n<3)continue;
+    const limit=n>=10?3:n>=6||n>=5&&a.slice(0,3)===b.slice(0,3)?2:1;
+    if(Math.abs(a.length-b.length)>limit)continue;
+    const edits=editDistance(a,b);
+    if(edits>limit)continue;
+    // Preserve strong starts such as fib- in fibia, even when another term is one edit away.
+    const prefix=a.slice(0,3)===b.slice(0,3)?1.15:a[0]===b[0]?.08:0;
+    best=Math.min(best,edits-prefix);
+   }
+  }
+  return best;
+ });
+ const best=Math.min(...scores);
+ return Number.isFinite(best)&&scores.indexOf(best)===scores.lastIndexOf(best)?scores.indexOf(best):-1;
+}
 const $=id=>document.getElementById(id);
 function central(){
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts();
@@ -113,6 +176,7 @@ $('help').onclick=()=>$('rules').showModal();$('close').onclick=()=>$('rules').c
 $('mode').onclick=()=>{if(busy)return;run=run===daily?(practice||=newRun(false)):daily;render()};
 function hud(animate){
  const d=depth(),n=run.log.length,prev=animate?d-run.log[n-1].m:d;
+ $('label').textContent=run===daily?'DAILY EMS TRIVIA':'PRACTICE DIVE';
  $('mode').textContent=run===daily?'Practice':'Back to daily';
  $('signal').textContent=n===5?'Dive complete':'Signal '+(n+(run.feedback?0:1))+' / 5';
  $('lights').innerHTML=run.ids.map((_,i)=>'<i class="'+(i>=n?'':run.log[i].m?'got':'miss')+'"></i>').join('');
@@ -151,11 +215,22 @@ function render(animate=false){
   return;
  }
  const q=bank[run.ids[n]];
- stage.innerHTML='<div class="row"><span class="tag">'+q.topic+'</span><small>'+q.answers.length+' possible answers</small></div><h2 id="prompt">'+q.ask+'</h2><form class="row"><input required id="answer" aria-labelledby="prompt" maxlength="64" autocomplete="off" placeholder="Type one answer…" enterkeyhint="go"><button class="primary" id="go">Dive ↓</button></form><p id="status" class="gold" role="status"></p><div class="row"><small>'+(run.tries?'Last try':'Rarer picks go deeper')+'</small><button class="quiet" id="pass">Pass →</button></div>';
+ stage.innerHTML='<div class="row"><span class="tag">'+q.topic+'</span><small>'+q.answers.length+' possible answers</small></div><h2 id="prompt">'+q.ask+'</h2><form class="row"><input required id="answer" aria-labelledby="prompt" maxlength="64" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type one answer…" enterkeyhint="go"><button class="primary" id="go">Dive ↓</button></form><p id="status" class="gold" role="status"></p><div class="row"><small>'+(run.tries?'Last try':'Rarer picks go deeper')+'</small><button class="quiet" id="pass">Pass →</button></div>';
  if(run.tries)$('status').textContent='No match yet. Try another name or check spelling.';
  $('pass').onclick=()=>submit(q,-1,true);
  stage.querySelector('form').onsubmit=e=>{e.preventDefault();if(busy||!$('answer').value.trim())return;
  const j=match(q,$('answer').value);
+ if(j<0){
+  const pick=suggest(q,$('answer').value);
+  if(pick>=0){
+   const box=$('correction');
+   $('checkTitle').textContent='Did you mean '+q.answers[pick][0]+'?';
+   $('confirmPick').onclick=()=>{box.close();submit(q,pick,false)};
+   $('editPick').onclick=()=>{box.close();$('answer').focus();$('answer').select()};
+   box.showModal();
+   return;
+  }
+ }
  if(j<0&&!run.tries){run.tries=1;save();render();$('answer').focus();return}
  submit(q,j,false)};
 }
