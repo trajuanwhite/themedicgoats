@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/medic-descent.html",
+      "destination": "/games",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/training/cardiac-anatomy",

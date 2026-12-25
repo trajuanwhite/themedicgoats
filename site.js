@@ -153,11 +153,6 @@ function training(){
  <div class="leaderboard-game"><div class="kicker">MEDICATION KNOWLEDGE</div><h3>Rapid Meds</h3><p>The GOAT and top challengers</p><ol id="trainingMedsBoard" class="leaderboard-list"><li>Loading scores…</li></ol><a href="/rapid-meds-live" class="leaderboard-link">Play Meds →</a></div>
  <div class="leaderboard-game"><div class="kicker">EMS BASKETBALL • ROOKIE</div><h3>Rapid Hoops</h3><p>Highest basketball scores per Instagram handle</p><ol id="trainingHoopsBoard" class="leaderboard-list"><li>Loading scores…</li></ol><a href="/rapid-hoops.html" class="leaderboard-link">Play Rapid Hoops →</a></div></div><div class="board-carousel-controls"><button type="button" id="boardPrev" aria-label="Previous leaderboard">←</button><span id="boardPosition">1 / 6 · Swipe to explore</span><button type="button" id="boardNext" aria-label="Next leaderboard">→</button></div></div></section>
 
- <section aria-label="Medic Descent" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 22px;padding:clamp(20px,4vw,36px);border-radius:22px;background:var(--dark);color:white">
-  <div style="flex:1 1 290px"><div class="kicker" style="color:#e4c6a5">DAILY EMS TRIVIA</div><h2 style="margin:7px 0;font-size:clamp(30px,5vw,46px);color:white;letter-spacing:-.04em">Medic Descent</h2><p style="color:#ddd0c2;margin:0;line-height:1.5">Ten signals. One rescue sub. Find less common answers to dive deeper and challenge your crew.</p></div>
-  <a class="btn" style="background:#e4c6a5;color:#211811;border-color:#e4c6a5" href="/medic-descent.html">Play Medic Descent ↓</a>
- </section>
-
  <section class="feature-card rapid-collection" aria-label="Brain Exercises" style="margin-bottom:22px">
   <div class="feature-copy">
    <span class="eyebrow">MEMORY &amp; VISUAL REACTION GAMES</span>
